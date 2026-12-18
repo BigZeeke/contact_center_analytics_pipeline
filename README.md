@@ -1,6 +1,6 @@
 # Contact Center Analytics Pipeline
 
-A production-grade Jupyter notebook pipeline for daily contact center reporting. Processes raw telephony platform exports and produces a supervisor coaching alert PDF, a daily performance email (HTML), and an Excel output — fully automated, no manual steps.
+A Jupyter notebook pipeline for daily contact center reporting. Processes raw telephony platform exports and produces a supervisor coaching alert PDF, a daily performance email (HTML), and an Excel output — fully automated, no manual steps.
 
 > **Note on data:** This repository contains no real agent data, PII, or company identifiers. All sample outputs were generated using the included synthetic data generator. See [Data & Privacy](#data--privacy) below.
 
@@ -33,9 +33,8 @@ input/                        # Raw telephony platform exports (Excel, skiprows=
 staging/                      # Intermediate files (cleaned, merged)
 output/                       # Final deliverables + master history
 
-contact_center_analysis_patched_v9.1.ipynb   # Main pipeline (44 cells, paired code/markdown)
+contact_center_analysis_pipeline.ipynb   # Main pipeline (44 cells, paired code/markdown)
 generate_synthetic_data.py                   # Synthetic data generator
-sanitize_outputs.py                          # Output sanitizer
 ```
 
 ### Notebook Structure (44 cells, 1:1 code/markdown pairs)
@@ -86,12 +85,7 @@ Handle time color coding:
 
 ## Data & Privacy
 
-**No real data is present anywhere in this repository.** The repository was sanitized before publication:
-
-- All real agent names replaced with `Agent_A01`, `Agent_B02`, etc.
-- All real team names replaced with `Team_Alpha`, `Team_Bravo`, etc.
-- All agent IDs replaced with synthetic hashes
-- All company names, file paths, and internal references removed from notebook cells and outputs
+**No real data is present anywhere in this repository.** All input files come from the included synthetic data generator, and the sample outputs were built from them. Agent names, team names, agent IDs, queues, and call outcomes are made up.
 
 ### Synthetic Data Generator
 
@@ -133,7 +127,7 @@ Dependencies include: `pandas`, `openpyxl`, `jinja2`, `reportlab`, `jupyter`, `n
 
 2. Open the notebook:
    ```bash
-   jupyter notebook contact_center_analysis_patched_v9.1.ipynb
+   jupyter notebook contact_center_analysis_pipeline.ipynb
    ```
 
 3. Run all cells. The pipeline is designed to run top-to-bottom without manual intervention. After Cell 12, review the test suite output — all 58 tests should pass before proceeding.
@@ -164,9 +158,9 @@ If any test fails, a summary is printed with the failure reason. The pipeline sh
 
 ---
 
-## Production Context
+## Design Notes
 
-This pipeline is modeled on how a multi-team contact center reports daily performance. It is designed to run on a schedule against telephony exports, with outputs sent to supervisors by email. The architecture deliberately avoids a database dependency — all state lives in Excel files and the master history workbook — to match the operational constraints of the environment it was built for.
+This pipeline is modeled on how a multi-team contact center reports daily performance. It is designed to run on a schedule against telephony exports, with outputs sent to supervisors by email. The architecture deliberately avoids a database dependency — all state lives in Excel files and the master history workbook, so it can run without any server setup.
 
 The patterns here (wrap code classification, KPI flag logic, DPH suppression, OB/IB channel separation) are directly portable to a Databricks/Delta Lake stack, where the notebook cells map naturally to a medallion architecture: raw ingest → cleaned staging → KPI gold layer → output generation.
 
