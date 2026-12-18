@@ -1,0 +1,38 @@
+# ── Input data (never commit raw telephony exports) ─────────────────────────────
+*.xlsx
+*.xls
+*.csv
+
+# ── Output files ──────────────────────────────────────────────────────────
+output/
+*.pdf
+*.html
+
+# ── Notebook checkpoints ──────────────────────────────────────────────────
+.ipynb_checkpoints/
+
+# ── Python ────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+.env
+.venv/
+venv/
+env/
+
+# ── OS ────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── VS Code ───────────────────────────────────────────────────────────────
+.vscode/
+*.code-workspace
+
+# ── Logs & temp ───────────────────────────────────────────────────────────
+*.log
+*.tmp
+agent_reconciliation_*.txt
+
+# ── Master history (large, tracked separately or excluded) ────────────────
+master_history.xlsx

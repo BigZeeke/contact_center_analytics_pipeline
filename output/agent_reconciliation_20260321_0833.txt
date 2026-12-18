@@ -1,0 +1,34 @@
+==============================================================
+  AGENT RECONCILIATION CHECK — 2026-03-21 08:33
+  Output: contact_center_report_20260321.xlsx
+==============================================================
+  ✅  Date range match
+(dates: 2026-03-21)
+  ✅  Input files fresh (within 24 hrs)
+  ✅  Login file covers all interaction dates
+
+  AGENT PRESENCE
+  ──────────────────────────────────────────────────────────
+  ✅  All active agents in Daily KPI Summary
+  ✅  No ghost agents in Daily KPI Summary
+  ✅  Agents with calls+login in KPI
+  ✅  OB agents in OB Agent Productivity
+  ✅  IB agents in IB Agent Summary
+  ✅  Per-date agent presence
+
+  COUNT INTEGRITY
+  ──────────────────────────────────────────────────────────
+  ✅  No excluded-only agents
+  ✅  KPI agent count ≥ source active agents (23)
+(23 → 23)
+  ✅  No duplicate agent-date rows in KPI
+  (23 rows, all unique)
+  ✅  OB + IB = total_calls for dual-channel agents
+(23 dual-channel days OK)
+  ✅  Component counts = total_calls
+  (1,676 total — all match)
+    
+  ✅  KPI value fidelity — all 12 checks passed (raw = output)
+==============================================================
+  ✅  ALL 15 CHECKS PASSED
+==============================================================

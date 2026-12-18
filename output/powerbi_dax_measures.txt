@@ -1,0 +1,46 @@
+
+// ═══════════════════════════════════════════════════════════
+//  CONTACT CENTER POWER BI DAX MEASURES
+//  Table names match the sheet names written by Cell 14.
+// ═══════════════════════════════════════════════════════════
+
+// ── Call Counts ─────────────────────────────────────────────
+Total Calls = SUM('Daily KPI Summary'[total_calls])
+OB Calls    = SUM('Daily KPI Summary'[ob_total_calls])
+IB Calls    = SUM('Daily KPI Summary'[ib_total_calls])
+Voicemails  = SUM('Daily KPI Summary'[call_count_left_voicemail])
+
+// ── Handle Time ─────────────────────────────────────────────
+OB Avg Handle (Min) =
+    AVERAGEX('Daily KPI Summary', 'Daily KPI Summary'[ob_avg_handle_min_contact])
+OB Median Handle (Min) =
+    MEDIANX('Daily KPI Summary', 'Daily KPI Summary'[ob_median_handle_min_contact])
+IB Median Handle (Min) =
+    MEDIANX('Daily KPI Summary', 'Daily KPI Summary'[ib_median_handle_min])
+Handle Flag =
+    IF([OB Median Handle (Min)] < 6 || [OB Median Handle (Min)] > 18, "🚨 Out of Range",
+    IF([OB Median Handle (Min)] < 9 || [OB Median Handle (Min)] > 15, "⚠️ Yellow", "✅ Green"))
+
+// ── DPH ──────────────────────────────────────────────────────
+OB DPH Productive = AVERAGEX('Daily KPI Summary', 'Daily KPI Summary'[ob_dph_productive])
+OB DPH Raw        = AVERAGEX('Daily KPI Summary', 'Daily KPI Summary'[ob_dph_raw])
+DPH Flag = IF([OB DPH Productive] < 9, "⚠ Under Target", "✅ On Target")
+
+// ── Rates ─────────────────────────────────────────────────────
+OB Contact Rate % = AVERAGEX('Daily KPI Summary', 'Daily KPI Summary'[ob_contact_rate_pct])
+OB VM Rate %      = AVERAGEX('Daily KPI Summary', 'Daily KPI Summary'[ob_voicemail_rate_pct])
+
+// ── Wrap-Up ──────────────────────────────────────────────────
+Avg Wrap Up (Min) = AVERAGEX('Daily KPI Summary', 'Daily KPI Summary'[wrap_up_time_sec]) / 60
+Wrap vs Handle Flag =
+    IF([Avg Wrap Up (Min)] > [OB Median Handle (Min)], "⚠ Wrap > Handle", "✅ OK")
+
+// ── KPI Breach ───────────────────────────────────────────────
+KPI Breach Count =
+    CALCULATE(COUNTROWS('Daily KPI Summary'), 'Daily KPI Summary'[any_kpi_breach] = TRUE())
+Agents Breaching =
+    CALCULATE(DISTINCTCOUNT('Daily KPI Summary'[agent_id]), 'Daily KPI Summary'[any_kpi_breach] = TRUE())
+
+// ── WoW ──────────────────────────────────────────────────────
+Total Calls WoW = CALCULATE([Total Calls], DATEADD('Date'[Date], -7, DAY))
+Calls WoW Delta = [Total Calls] - [Total Calls WoW]
